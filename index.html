@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha migração · Auditoria de aplicativos</title>
+<style>
+:root{color-scheme:light;--ink:#182b3a;--muted:#617382;--line:#dce5e9;--blue:#17665f;--paper:#fff;--bg:#f0f4f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #efb751;outline-offset:2px}header{background:#173c40;color:#fff;padding:35px max(24px,calc((100vw - 1320px)/2)) 30px}header small{letter-spacing:2px;color:#b8d6d5;font-weight:600}h1{font-size:35px;line-height:1.2;margin:12px 0}header p{color:#cee0e0;max-width:850px;margin:10px 0}.topline{display:flex;justify-content:space-between;gap:20px;align-items:center}.readonly{border:1px solid #719b97;padding:7px 12px;border-radius:30px;white-space:nowrap;font-size:13px}main{max-width:1368px;margin:auto;padding:24px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 20px}.stat strong{font-size:30px;display:block}.stat span{color:var(--muted);font-size:13px}.progress{height:6px;background:#dde8e7;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--blue);transition:width .2s}.notice{background:#fff9e8;border:1px solid #ead9a7;border-radius:10px;padding:13px 17px;margin:18px 0}.notice b{color:#765216}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0}.btn{border:1px solid #c5d3d7;background:#fff;color:var(--ink);padding:9px 14px;border-radius:8px;font-weight:600}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:hover{filter:brightness(.96)}.save{font-size:12px;color:var(--muted);margin-left:auto;max-width:380px}.filters{background:#fff;padding:15px;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px}.filters input,.filters select{width:100%;border:1px solid #c9d6db;border-radius:7px;padding:10px;background:white;color:var(--ink)}.filter-label{font-size:12px;font-weight:600;display:block;margin-bottom:5px;color:var(--muted)}.results{display:flex;justify-content:space-between;gap:10px;margin:22px 0 12px;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;border-top:4px solid #d2a550}.card.present{border-top-color:#52927a}.card.uncertain{border-top-color:#8c90aa}.card h3{font-size:18px;margin:10px 0 6px;line-height:1.3}.category{color:var(--muted);font-size:12px}.badges{display:flex;flex-wrap:wrap;gap:6px}.badge{font-size:11px;border-radius:5px;background:#fff1d6;color:#825513;padding:3px 7px;font-weight:650}.badge.present{background:#e6f3ec;color:#29664d}.badge.uncertain{background:#eeedf6;color:#605775}.badge.priority{background:#fbe6df;color:#9a4027}.description{font-size:13px;color:#516574;margin:9px 0 15px}.decision{margin-top:auto;padding-top:10px;border-top:1px solid #eaf0f2}.decision label{display:block;font-size:12px;font-weight:600;color:#516574;margin-bottom:5px}.decision select{width:100%;background:#f6f9f9;border:1px solid #c9d6db;padding:9px;border-radius:6px;color:var(--ink)}.decision select.done{background:#e9f4ee;border-color:#9dc2ae}.card textarea{width:100%;min-height:59px;resize:vertical;border:1px solid #d8e2e6;border-radius:6px;margin-top:9px;padding:8px;font-size:12px}.card details{font-size:12px;color:var(--muted);margin-bottom:13px}.card summary{cursor:pointer}.evidence{overflow-wrap:anywhere;margin-top:8px;white-space:pre-wrap}.empty{padding:40px;text-align:center;background:white;border-radius:12px;grid-column:1/-1}section.method{margin:28px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}section.method h2{margin:0 0 12px;font-size:19px}.method p,.method li{color:#516574;font-size:13px}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}footer{font-size:12px;color:var(--muted);padding:12px 0 30px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#183c40;color:white;border-radius:9px;padding:12px 20px;box-shadow:0 5px 30px #0003;display:none;max-width:90vw}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}}@media(max-width:600px){main{padding:14px}header{padding:25px 18px}h1{font-size:28px}.topline{display:block}.readonly{display:inline-block;margin-top:12px}.stats{grid-template-columns:1fr 1fr}.grid,.filters,.method-grid{grid-template-columns:1fr}.save{margin-left:0}.stat{padding:12px}}
+@media print{body{background:white;font-size:11px}header{background:white;color:#182b3a;padding:10px}header p,header small{color:#516574}.readonly,.toolbar,.filters,.card details,.card textarea:placeholder-shown,#toast{display:none}.stats{gap:8px}.stat strong{font-size:20px}main{padding:0}.grid{grid-template-columns:1fr 1fr}.card{break-inside:avoid;padding:12px}.card textarea{border:0;resize:none}.card select{appearance:none;border:0;background:white}.method{break-inside:avoid}.save{display:none}footer{padding:0}.notice{margin:10px 0}}
+</style>
+</head>
+<body>
+<header><div class="topline"><small>F: ANTIGO → C: ATUAL · 17 DE DEZEMBRO DE 2026</small><span class="readonly">Auditoria · nenhuma instalação</span></div><h1>Você decide o que volta.</h1><p>Um painel para revisar seus aplicativos, separar o essencial do dispensável e acompanhar suas decisões após a troca do NVMe.</p></header>
+<main>
+<div class="stats">
+<div class="stat"><strong id="countPending">—</strong><span>Candidatos não localizados</span></div>
+<div class="stat"><strong id="countPriority">—</strong><span>Itens de maior atenção</span></div>
+<div class="stat"><strong id="countInstall">0</strong><span>Você escolheu reinstalar</span></div>
+<div class="stat"><strong id="countDone">0</strong><span id="progressLabel">Itens com decisão</span><div class="progress"><div id="progressBar"></div></div></div>
+</div>
+<div class="notice"><b>“Não localizado” não significa “precisa instalar”.</b> Há evidências no disco antigo, mas a instalação atual não foi encontrada nos locais consultados. Aplicativos presentes também não foram abertos ou testados. Suas escolhas aqui <b>não executam nenhuma ação no Windows</b>.</div>
+<section class="method" style="margin:18px 0">
+<h2>O que já foi feito</h2>
+<p><b>Você não está começando do zero.</b> O sistema atual já tem Office, navegadores, ferramentas de IA, segurança, nuvem, impressão e os executáveis dos sistemas empresariais. Abaixo, separamos evidência atual, registros históricos e suas próprias confirmações.</p>
+<div class="toolbar">
+<button class="btn primary" id="showPresent">Ver o que já está presente</button>
+<button class="btn" id="showResolved">Ver o que marquei como resolvido</button>
+<button class="btn" id="showRemaining">Voltar aos não localizados</button>
+</div>
+<div class="method-grid">
+<div><b>Confirmado na auditoria de 17/12</b>
+<ul>
+<li><b>Trabalho:</b> Office 2024 e executáveis dos sistemas FAST/TOTVS presentes. Funcionamento empresarial ainda não validado.</li>
+<li><b>Ferramentas:</b> Chrome, Edge e outros navegadores; Claude, Cursor, OpenCode, Orca, T3 Code e outros aplicativos já localizados.</li>
+<li><b>Segurança e nuvem:</b> Kaspersky, Password Manager, VPN, Warsaw, iCloud, Dropbox e OneDrive encontrados.</li>
+<li><b>Impressão:</b> Epson L6270, scanner e utilitários instalados; serviços em execução, sem teste de impressão.</li>
+<li><b>Versões atualizadas:</b> Snagit 2024 no lugar da evidência antiga de 2023; Password Manager 26.1 no lugar do caminho 26.0.</li>
+</ul>
+<p><b>Importante:</b> “presente” descreve o estado observado, não prova quem instalou, quando instalou ou se todos os dados foram migrados.</p>
+</div>
+<div><b>Histórico encontrado · 15 e 16/12</b>
+<ul>
+<li><b>15/12:</b> o lote de retomada já registrava CPU-Z, DeepL e TeamViewer como instalados. Eles também aparecem na auditoria atual.</li>
+<li><b>16/12:</b> o log registra instalação bem-sucedida do iCloud Legacy e dependências Apple. Hoje há pacote iCloud e componentes Apple presentes, mas o log antigo não determina a versão atual.</li>
+<li><b>Tentativas que não são conclusão:</b> os logs têm falhas de Chrome, Kindle e Password Manager, mas esses aplicativos foram localizados no sistema atual. Não usar essas falhas antigas como pendência atual.</li>
+<li><b>Ainda não comprovado:</b> o comando de instalação do Canary terminou sem erro no log, mas o executável não foi localizado na auditoria.</li>
+<li><b>Perfis e recuperação:</b> há pastas Recuperacao_Chrome, Recuperacao_Edge, Recuperacao_Orca e Recuperacao_T3. A existência delas não comprova que a recuperação terminou ou que todos os dados foram migrados.</li>
+</ul>
+<details><summary>Fontes históricas consultadas</summary><p>Instalacao_Apps_20261215_193707.csv contém apenas itens “PLANEJADO”, mesmo com código zero — não é prova de instalação.<br>Lote2_Retomada_20261215_202051.csv registra resultados e tentativas.<br>Instalacao_Senhas_20261216_061613.txt registra iCloud e tentativa do gerenciador de senhas.<br>Perfis_Para_Migracao.csv é uma fotografia antiga de existência de pastas, não comprovação da migração.</p></details>
+</div></div>
+<p><b>Para acompanhar daqui para frente:</b> escolha “Já tenho / resolvido” quando você confirmar a conclusão. “Quero reinstalar” é apenas uma intenção, não trabalho executado. Anote o que foi feito no cartão e salve suas decisões em arquivo.</p>
+</section>
+<div class="toolbar">
+<button class="btn primary" id="exportJson">Salvar decisões em arquivo</button>
+<button class="btn" id="importButton">Carregar decisões</button>
+<button class="btn" id="exportCsv">Exportar planilha CSV</button>
+<button class="btn" id="print">Imprimir / PDF</button>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<span class="save" id="saveState" role="status">Verificando armazenamento local…</span>
+</div>
+<div class="filters">
+<label><span class="filter-label">BUSCAR APLICATIVO OU FINALIDADE</span><input id="search" type="search" placeholder="Ex.: backup, Power BI, impressão…"></label>
+<label><span class="filter-label">SITUAÇÃO ENCONTRADA</span><select id="status"><option value="all">Todas as situações</option><option value="missing" selected>Não localizados no atual</option><option value="present">Já presentes</option><option value="uncertain">Verificação pendente</option><option value="priority">Maior atenção</option></select></label>
+<label><span class="filter-label">CATEGORIA</span><select id="category"><option value="all">Todas as categorias</option></select></label>
+<label><span class="filter-label">MINHA DECISÃO</span><select id="decisionFilter"><option value="all">Todas as decisões</option><option value="pending">Ainda não decidi</option><option value="install">Quero reinstalar</option><option value="skip">Não preciso</option><option value="investigate">Preciso investigar</option><option value="have">Já tenho / resolvido</option></select></label>
+</div>
+<div class="results"><span id="resultCount" aria-live="polite"></span><span>Itens prioritários aparecem primeiro</span></div>
+<div class="grid" id="cards"></div>
+<section class="method"><h2>O que esta auditoria comprova — e o que não comprova</h2><div class="method-grid"><div><b>Como os resultados foram obtidos</b><p>Consultas aos registros de instalação atuais, pacotes do Windows do usuário, pastas de programas em C: e F:, executáveis, atalhos de auditorias anteriores, serviços e dispositivos com erro. Arquivos anteriores em <code>C:\Auditoria_NVMe</code> foram apenas consultados.</p><p>Nenhum aplicativo foi instalado, removido ou iniciado para teste. Nenhuma permissão foi alterada. Este painel e o relatório anterior são apenas arquivos de apresentação.</p><b>Drivers</b><p>A consulta não retornou dispositivos com código de erro. A placa identificada foi AMD Radeon RX 580 2048SP, driver 31.0.21925.1001. Isso não substitui testes dos periféricos.</p></div><div><b>Limites importantes</b><ul><li>O registro antigo em F: estava inacessível e não foi carregado.</li><li>Alguns caminhos de perfil antigo tiveram acesso negado.</li><li>A busca não cobriu integralmente D:, outros perfis ou todas as subpastas.</li><li>Não foram testadas licenças, bancos, certificados, conexões ou funcionamento.</li><li>Configurações, extensões, ambientes de desenvolvimento e dados não foram auditados integralmente.</li><li>Os números deste painel contam os itens listados, não um inventário completo do computador.</li></ul></div></div></section>
+<footer><b>Como guardar seu trabalho:</b> as escolhas tentam ser lembradas neste navegador. Em arquivos HTML locais, isso pode variar entre navegadores ou se o arquivo for movido. Use <b>Salvar decisões em arquivo</b> e guarde o JSON; depois use <b>Carregar decisões</b> para continuar. CSV usa ponto e vírgula e pode ser aberto no Excel. Imprimir considera apenas os cartões filtrados na tela. Sem conexão externa, telemetria ou instalação.</footer>
+</main><div id="toast" role="status"></div>
+<script>
+'use strict';
+const items=[];
+function add(id,name,category,status,note,evidence='',priority=false){items.push({id,name,category,status,note,evidence,priority});}
+add('gateway','Gateway local do Power BI','Trabalho e dados','missing','Pode fazer falta à atualização de dados. Confirme se este computador era responsável por alguma rotina.','F:\\Program Files\\On-premises data gateway\nExecutáveis antigos de configuração e serviço encontrados; instalação e serviço correspondentes não localizados no atual.',true);
+add('safesign','SafeSign · certificado digital','Bancos e certificados','missing','Avalie se você usa token ou cartão que depende deste componente.','F:\\Program Files\\A.E.T. Europe B.V\\SafeSign\\tokenadmin.exe',true);
+add('rapport','Trusteer Rapport','Bancos e certificados','missing','Componente bancário antigo. Confirme a exigência com o banco antes de reinstalar.','F:\\Program Files (x86)\\Trusteer\\Rapport',true);
+add('scpbrad','scpbrad · componente bancário','Bancos e certificados','missing','Componentes encontrados no antigo; necessidade atual depende do banco utilizado.','F:\\Program Files (x86)\\scpbrad\nscpbradguard.exe e scpbradserv.exe encontrados.',true);
+add('bravo','SQLBI Bravo','Trabalho e dados','missing','Ferramenta de apoio ao trabalho com modelos de dados.','F:\\Program Files\\SQLBI\\Bravo\\Bravo.exe',true);
+const groups=[
+['Documentos e impressão',[
+['printconductor','Print Conductor','Impressão em lote. Avalie se fazia parte da sua rotina.','F:\\Program Files (x86)\\Print Conductor\\PrintConductor.exe',true],
+['docufreezer','DocuFreezer','Conversão de documentos em lote.','F:\\Program Files (x86)\\DocuFreezer\\DocuFreezer.exe'],
+['photofiltre','PhotoFiltre 11','Edição de imagens.','F:\\Program Files\\PhotoFiltre11\\PhotoFiltre11.exe'],
+['updf','UPDF','Ferramenta para PDF.','F:\\Program Files (x86)\\UPDF\\UPDF.exe'],
+['sendkindle','Send to Kindle','É diferente do aplicativo de leitura Kindle, já presente.','F:\\Program Files (x86)\\Amazon\\SendToKindle\\SendToKindle.exe']]],
+['IA e desenvolvimento',[
+['comet','Comet','Navegador encontrado no antigo.','F:\\Program Files\\Perplexity\\Comet\\Application\\comet.exe'],
+['dyad','Dyad','Ambiente de criação de aplicativos.','F:\\Users\\ronal\\AppData\\Local\\dyad\\dyad.exe'],
+['ollama','Ollama','Execução de modelos locais; modelos e dados não foram auditados.','F:\\Users\\ronal\\AppData\\Local\\Programs\\Ollama\\ollama.exe'],
+['qwen','Qwen','Aplicativo de IA encontrado no antigo.','F:\\Program Files\\Qwen\\Qwen.exe'],
+['taste','Taste Code','Aplicativo de desenvolvimento encontrado no antigo.','F:\\Program Files\\Taste Code\\Taste Code.exe'],
+['meru','Meru','Aplicativo encontrado no antigo.','F:\\Program Files\\Meru\\Meru.exe'],
+['docker','Docker · componentes','Há componentes antigos; instalação íntegra do Docker Desktop e containers não foram confirmados.','F:\\Program Files\\Docker\\cli-plugins']]],
+['Acesso remoto e rede',[
+['rustdesk','RustDesk','TeamViewer já está presente. Avalie se também precisa do RustDesk.','F:\\Program Files\\RustDesk\\RustDesk.exe',true],
+['tailscale','Tailscale','Avalie se o acesso à sua rede depende dele.','F:\\Program Files\\Tailscale\\tailscale.exe',true],
+['jump','Jump Desktop','Cliente de acesso remoto.','F:\\Program Files\\Phase Five Systems\\Jump Desktop\\JumpClient.exe'],
+['jumpconnect','Jump Desktop Connect','Componente para receber conexões remotas.','F:\\Program Files (x86)\\Phase Five Systems\\Jump Desktop Connect']]],
+['Backup e nuvem',[
+['viceversa','ViceVersa Pro 2','Confirme se havia tarefas importantes de sincronização. As agendas não foram auditadas.','F:\\Program Files\\ViceVersa Pro 2\\ViceVersa.exe',true],
+['duplicati','Duplicati 2','Confirme destinos e rotinas antes de recriar qualquer backup.','F:\\Program Files\\Duplicati 2',true],
+['shadowmaker','MiniTool ShadowMaker','Componentes antigos encontrados; rotinas e integridade de backup não verificadas.','F:\\Program Files (x86)\\MiniTool ShadowMaker',true],
+['airexplorer','AirExplorer','Gerenciamento de arquivos em nuvem.','F:\\Program Files\\AirExplorer\\AirExplorer.exe'],
+['airlive','AirLiveDrive','Acesso a serviços de nuvem como unidades.','F:\\Program Files\\AirLiveDrive\\AirLiveDrive.exe']]],
+['Produtividade',[
+['todoist','Todoist','Gerenciador de tarefas.','F:\\Users\\ronal\\AppData\\Local\\Programs\\todoist\\Todoist.exe'],
+['spark','Spark Desktop','Cliente de e-mail. Contas e mensagens não foram auditadas.','F:\\Users\\ronal\\AppData\\Local\\Programs\\SparkDesktop\\Spark Desktop.exe'],
+['notepadpp','Notepad++','Editor de texto e código.','F:\\Program Files\\Notepad++\\notepad++.exe'],
+['xyplorer','XYplorer','Gerenciador de arquivos.','F:\\Program Files\\XYplorer e F:\\Program Files (x86)\\XYplorer']]],
+['Personalização e utilitários',[
+['powertoys','PowerToys','Recursos extras do Windows.'],['everythingtoolbar','EverythingToolbar','Barra de busca adicional. O Everything principal já está presente.'],
+['unigetui','UniGetUI','Interface de gerenciamento de aplicativos.'],['winaero','Winaero Tweaker','Ajustes opcionais do Windows.'],['windhawk','Windhawk','Personalização opcional do Windows.'],
+['winhance','Winhance','Ferramentas de ajuste do Windows.'],['lasso','Process Lasso','Gerenciamento de processos e desempenho.'],
+['cairo','Cairo Shell','Interface alternativa de desktop.'],['deskpins','DeskPins','Fixação de janelas.'],['winfindr','WinFindr','Busca de arquivos.'],
+['winsetview','WinSetView','Configuração de visualizações de pastas.'],['fileconverter','File Converter','Conversão de arquivos.'],
+['uninstalltool','Uninstall Tool','Executável apontado pelo atalho antigo localizado no F:.']]],
+['Discos e diagnóstico',[
+['rapr','Driver Store Explorer','Gerenciamento de pacotes de drivers.'],['hwinfo','HWiNFO64','Informações de hardware.'],['gpuz','GPU-Z','Informações da placa de vídeo.'],
+['treesize','TreeSize Free','Análise do espaço em disco.'],['foldersizes','FolderSizes 9','Análise de pastas e espaço.'],['macrorit','Macrorit Partition Expert','Gerenciamento de partições.'],
+['partitionwizard','MiniTool Partition Wizard 13','Componentes antigos encontrados; instalação completa não testada.'],
+['recuva','Recuva','Recuperação de arquivos.'],['imdisk','ImDisk','Discos virtuais e RAM disk.']]],
+['Vídeo e downloads',[
+['ytdpro','YouTube Video Downloader Pro','Download e ferramentas de vídeo.'],['ytd','YT Downloader','Download de vídeos.'],
+['mediaportal','MediaPortal','Componentes de cliente e servidor antigos encontrados.']]],
+['Periféricos e telas',[
+['spacedesk','spacedesk','Uso de telas adicionais.'],['iriun','Iriun Webcam','Uso de webcam pelo telefone.'],
+['rapoo','Ferramentas Rapoo','Software de periféricos; confirme se usa esse equipamento.'],['logitech','Logitech Sync','Componentes antigos encontrados; confirme o equipamento.'],
+['splashtop','Splashtop Wired XDisplay','Componentes antigos para tela adicional encontrados.']]],
+['Outros',[
+['assistant','Google Assistant','Aplicativo antigo encontrado.'],['wuview','Windows Update Viewer','Visualização do histórico de atualizações.'],
+['passware','Passware Kit 2023 Demo','Versão de demonstração encontrada no antigo.'],['sparkle','sparkle','Aplicativo antigo encontrado; necessidade a avaliar.']]]
+];
+for(const [cat,rows] of groups)for(const [id,name,note,path,priority]of rows)add(id,name,cat,'missing',note,path||'Executável ou componentes encontrados em pasta do F: sem instalação correspondente localizada nos registros e caminhos usuais do C:.',!!priority);
+const present=[
+['office','Office LTSC 2024 · Excel, Word e Outlook','Documentos e impressão','Registro atual e executáveis de Excel, Word e Outlook localizados.'],
+['acrobat','Adobe Acrobat XI Pro','Documentos e impressão','Registro de instalação encontrado; funcionamento e adequação desta versão antiga não foram avaliados.'],
+['snagit','Snagit 2024','Documentos e impressão','Substitui a evidência do Snagit 2023 antigo. Licença e biblioteca não foram testadas.'],
+['kindle','Kindle e calibre','Produtividade','Kindle consta como pacote atual; calibre registrado. Biblioteca e equivalência de recursos não verificadas.'],
+['browsers','Chrome, Edge, Brave, Floorp, Opera e Opera GX','Navegadores','Instalações atuais localizadas; perfis e extensões não foram validados.'],
+['vivaldi','Vivaldi','Navegadores','Instalado no perfil do usuário atual, em caminho diferente do antigo.'],
+['claude','Claude','IA e desenvolvimento','Pacote atual localizado; ausência do caminho AnthropicClaude antigo não indica falta do aplicativo.'],
+['opencode','OpenCode','IA e desenvolvimento','Instalação atual localizada em pasta diferente do atalho antigo.'],
+['aitools','OpenChamber, OpenBot, Orca, Cursor e T3 Code','IA e desenvolvimento','Registros e executáveis atuais localizados.'],
+['grokdeepl','Grok Bot e DeepL','IA e desenvolvimento','Registros atuais encontrados; o DeepL não depende necessariamente do lançador antigo Zero Install.'],
+['codex','OpenAI Codex','IA e desenvolvimento','Pacotes atuais localizados.'],
+['notes','Notion e Obsidian','Produtividade','Instalações atuais encontradas. Obsidian usa caminho no perfil do usuário.'],
+['cloud','iCloud, Dropbox e OneDrive','Backup e nuvem','Registros ou pacotes atuais encontrados; sincronização e integridade dos dados não testadas.'],
+['kaspersky','Kaspersky · antivírus, senhas e VPN','Segurança','Registros atuais encontrados. Password Manager atual 26.1; atalho antigo apontava para 26.0.'],
+['itauwarsaw','Aplicativo Itaú e Warsaw','Bancos e certificados','Registros encontrados e serviço Warsaw em execução. Acesso bancário não testado.'],
+['teamviewer','TeamViewer','Acesso remoto e rede','Registro e executável atuais encontrados.'],
+['utilities','Everything, WinRAR e WinSCP','Personalização e utilitários','Presentes. WinSCP está no perfil do usuário; EverythingToolbar é um item separado.'],
+['diag','CPU-Z, CrystalDiskInfo e SpaceSniffer','Discos e diagnóstico','Executáveis atuais encontrados.'],
+['dev','Git, GitHub CLI, Node.js e Python 3.12','IA e desenvolvimento','Registros atuais encontrados. Dependências dos projetos não verificadas.'],
+['shellocr','PowerShell e Tesseract-OCR','IA e desenvolvimento','Pacote ou registro atual localizado.'],
+['startallback','StartAllBack','Personalização e utilitários','Instalação atual registrada.'],
+['epson','Epson L6270 · impressora e scanner','Periféricos e telas','Scan 2, ScanSmart e outros componentes presentes; serviços de scanner e impressão em execução. Não houve teste.']
+];
+for(const[id,name,cat,note]of present)add(id,name,cat,'present',note,'Evidência nos registros de instalação, pacotes ou executáveis atuais consultados.');
+add('business','Sistemas empresariais FAST / TOTVS','Trabalho e dados','uncertain','Executáveis presentes: ProControl, ProEstoque, Financeiro, Gratia, QuadroFuncs, Depósito, BI Engenharia e smartclients TOTVS. Falta validar funcionamento.','C:\\CRM FAST\nC:\\ProEstoque\nC:\\SifData\nC:\\BI\\App\\BI_FAST.exe\nC:\\TOTVS12\\ENG_Smartclient64\\smartclient.exe\nC:\\TOTVS12\\MON_Smartclient64\\smartclient.exe\nC:\\TOTVS12\\HOM_Smartclient64\\smartclient.exe\nNão foram testados conexão, banco, licença ou configurações.',true);
+add('bimontagens','BI FAST Montagens · atalho antigo','Trabalho e dados','uncertain','O arquivo apontado pelo atalho não foi encontrado em C: nem no caminho correspondente de F:. Pode ter outro nome.','Atalho: C:\\BI\\App\\BI_FAST_20240814.exe\nNão se conclui que todo o sistema esteja ausente.',true);
+add('java','Java','Dependências','uncertain','Java antigo encontrado; não localizado nos caminhos usuais atuais ou no PATH. Confirme se algum aplicativo precisa dele.','F:\\Program Files\\Java\\jre1.8.0_513\nNão instalar automaticamente versões antigas.');
+add('dotnet','.NET instalado separadamente','Dependências','uncertain','dotnet.exe antigo encontrado; não localizado nos caminhos usuais atuais ou no PATH. Isso não significa ausência de todos os componentes .NET do Windows.','Instale apenas a versão exigida pelo aplicativo, se necessária.');
+add('pythonversions','Python 3.14 / 3.15 antigos','Dependências','uncertain','Python 3.12 já está registrado no atual. Confirme se projetos dependem de outras versões.','Pastas F:\\Python314 e F:\\Python315 encontradas; projetos não auditados.');
+add('wsl','WSL e ambientes Linux','IA e desenvolvimento','uncertain','wsl.exe existe no Windows atual, mas distribuições e dados não foram verificados.','C:\\Windows\\System32\\wsl.exe\nNenhum comando de inicialização foi executado.');
+add('sql','SQL Server / fontes ODBC','Trabalho e dados','uncertain','Clientes e drivers SQL/ODBC presentes. Não há prova de necessidade de servidor local; conexões e fontes ODBC não auditadas.','Nenhum serviço SQL Server retornou na consulta. Pastas antigas examinadas continham componentes de cliente.');
+add('webapps','Aplicativos web e atalhos bancários','Navegadores','uncertain','NotebookLM, Gemini, NOD, ProControl web, WhatsApp Web, Itaú BBA, Safra e Santander precisam de conferência no perfil do navegador.','A existência de Chrome/Edge não confirma a restauração de aplicativos web, sessões, favoritos ou certificados.');
+add('profit','Profit / XPTrader','Trabalho e dados','uncertain','Caminho atual não encontrado; acesso negado no caminho antigo. Instalação antiga completa não confirmada.','Atalho antigo: C:\\Users\\ronal\\AppData\\Roaming\\Nelogica\\XPTrader\\profitchart.exe');
+add('canary','Chrome Canary','Navegadores','uncertain','Pasta Chrome SxS atual existe, mas executável do atalho não encontrado. Acesso negado no caminho antigo.','Não confundir com Chrome principal, já presente.');
+add('utorrent','uTorrent','Vídeo e downloads','uncertain','Caminho atual não encontrado e acesso negado no caminho antigo.','Não houve alteração de permissões.');
+add('afterburner','MSI Afterburner / RivaTuner','Discos e diagnóstico','uncertain','Afterburner já estava desativado no F:. RivaTuner apresentou componentes, sem confirmação do executável principal.','F:\\Program Files (x86)\\MSI Afterburner\\MSIAfterburner.exe.desativado\nNada foi reativado.');
+add('remnants','VLC, Audacity, Avast e outras pastas antigas','Outros','uncertain','Pastas sem executável principal encontrado na busca limitada. Não são prova de reinstalação necessária.','Também existem vestígios de emuladores e componentes Macrium. Busca limitada em profundidade.');
+add('triade','TRIADE V1 · script do atalho','Trabalho e dados','uncertain','A existência de wscript.exe não comprova o script apontado pelo atalho.','Script VBS em D: não foi validado. Não foi executado.');
+const labels={missing:'Não localizado',present:'Já presente',uncertain:'Verificação pendente'};
+const choices={pending:'Ainda não decidi',install:'Quero reinstalar',skip:'Não preciso',investigate:'Preciso investigar',have:'Já tenho / resolvido'};
+const key='auditoria-nvme-2026-12-17-v1';let state={},storageOk=true,timer;
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',4500);}
+function cleanState(data){const result={};for(const item of items){const v=data[item.id];if(v&&typeof v==='object'){result[item.id]={decision:Object.hasOwn(choices,v.decision)?v.decision:'pending',note:typeof v.note==='string'?v.note.slice(0,20000):''};}}return result;}
+try{const saved=localStorage.getItem(key);if(saved)state=cleanState(JSON.parse(saved));}catch{storageOk=false;}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOk=true;}catch{storageOk=false;}$('saveState').textContent=storageOk?'Escolhas lembradas neste navegador. Exporte para garantir uma cópia.':'Este navegador não guardou as escolhas. Use “Salvar decisões em arquivo” antes de fechar.';}
+function updateStats(){const done=items.filter(x=>(state[x.id]?.decision||'pending')!=='pending').length;$('countPending').textContent=items.filter(x=>x.status==='missing').length;$('countPriority').textContent=items.filter(x=>x.priority).length;$('countInstall').textContent=items.filter(x=>state[x.id]?.decision==='install').length;$('countDone').textContent=done+' / '+items.length;$('progressBar').style.width=(100*done/items.length)+'%';}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function card(item){const node=el('article','card '+item.status);const badges=el('div','badges');badges.append(el('span','badge '+item.status,labels[item.status]));if(item.priority)badges.append(el('span','badge priority','Maior atenção'));node.append(badges,el('h3','',item.name),el('div','category',item.category),el('p','description',item.note));const details=el('details');details.append(el('summary','','Ver evidência e ressalvas'),el('div','evidence',item.evidence));node.append(details);const box=el('div','decision'),label=el('label','','Minha decisão'),select=el('select');select.id='decision-'+item.id;label.htmlFor=select.id;for(const[value,text]of Object.entries(choices)){const opt=el('option','',text);opt.value=value;select.append(opt);}select.value=state[item.id]?.decision||'pending';if(select.value!=='pending')select.className='done';select.addEventListener('change',()=>{state[item.id]={...state[item.id],decision:select.value};save();render();});const notes=el('textarea');notes.placeholder='Minha anotação: licença, urgência, motivo…';notes.setAttribute('aria-label','Anotações sobre '+item.name);notes.value=state[item.id]?.note||'';notes.addEventListener('input',()=>{state[item.id]={decision:'pending',...state[item.id],note:notes.value};save();});box.append(label,select,notes);node.append(box);return node;}
+function render(){const q=$('search').value.trim().toLocaleLowerCase('pt-BR'),status=$('status').value,category=$('category').value,decision=$('decisionFilter').value;const filtered=items.filter(x=>(status==='all'||(status==='priority'?x.priority:x.status===status))&&(category==='all'||x.category===category)&&(decision==='all'||(state[x.id]?.decision||'pending')===decision)&&(!q||[x.name,x.category,x.note,x.evidence,state[x.id]?.note||''].join(' ').toLocaleLowerCase('pt-BR').includes(q))).sort((a,b)=>Number(b.priority)-Number(a.priority)||a.category.localeCompare(b.category,'pt-BR')||a.name.localeCompare(b.name,'pt-BR'));$('cards').replaceChildren(...filtered.map(card));if(!filtered.length)$('cards').append(el('div','empty','Nenhum item corresponde a estes filtros.'));$('resultCount').textContent=filtered.length+' itens nesta visualização · '+items.length+' itens listados no painel';updateStats();}
+for(const cat of [...new Set(items.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'pt-BR'))){const opt=el('option','',cat);opt.value=cat;$('category').append(opt);}
+for(const id of ['status','category','decisionFilter'])$(id).addEventListener('change',render);$('search').addEventListener('input',render);
+function quickView(status,decision){$('status').value=status;$('decisionFilter').value=decision;$('category').value='all';$('search').value='';render();$('status').scrollIntoView({behavior:'smooth',block:'center'});}
+$('showPresent').onclick=()=>quickView('present','all');
+$('showResolved').onclick=()=>quickView('all','have');
+$('showRemaining').onclick=()=>quickView('missing','all');
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+$('exportJson').onclick=()=>{download('Decisoes_Auditoria_NVMe_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({schema:1,auditDate:'2026-12-17',exportedAt:new Date().toISOString(),decisions:state},null,2),'application/json;charset=utf-8');toast('Arquivo de decisões enviado aos downloads do navegador. Guarde-o para continuar depois.');};
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async event=>{const f=event.target.files[0];if(!f)return;try{if(f.size>3000000)throw Error('Arquivo muito grande.');const data=JSON.parse(await f.text());if(data.schema!==1||data.auditDate!=='2026-12-17'||!data.decisions||typeof data.decisions!=='object'||Array.isArray(data.decisions))throw Error('Formato de decisões inválido.');if(Object.keys(state).length&&!confirm('Carregar este arquivo substituirá as decisões atuais do painel. Exporte as decisões atuais antes, se quiser preservá-las. Continuar?'))return;state=cleanState(data.decisions);save();render();toast('Decisões carregadas. Nenhum aplicativo foi alterado.');}catch(err){toast('Não foi possível carregar: '+err.message);}finally{event.target.value='';}};
+$('exportCsv').onclick=()=>{const quote=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replaceAll('"','""')+'"';const rows=[['Aplicativo','Categoria','Situação da auditoria','Maior atenção','Minha decisão','Minha anotação','Observação da auditoria','Evidência'],...items.map(x=>[x.name,x.category,labels[x.status],x.priority?'Sim':'Não',choices[state[x.id]?.decision||'pending'],state[x.id]?.note||'',x.note,x.evidence])];download('Controle_Auditoria_NVMe.csv','\uFEFF'+rows.map(r=>r.map(quote).join(';')).join('\r\n'),'text/csv;charset=utf-8');toast('CSV de todos os itens enviado aos downloads.');};
+$('print').onclick=()=>window.print();
+save();render();
+</script>
+</body>
+</html>
