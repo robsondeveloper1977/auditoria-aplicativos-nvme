@@ -23,7 +23,7 @@
 <div class="notice"><b>“Não localizado” não significa “precisa instalar”.</b> Há evidências no disco antigo, mas a instalação atual não foi encontrada nos locais consultados. Aplicativos presentes também não foram abertos ou testados. Suas escolhas aqui <b>não executam nenhuma ação no Windows</b>.</div>
 <section class="method" style="margin:18px 0">
 <h2>O que já foi feito</h2>
-<div class="notice" style="background:#edf7f0;border-color:#b5d5c0"><b>Instalações de 18/12 · 14 concluídas e conferidas</b><br>Notepad++, EverythingToolbar, UniGetUI, PowerToys, Windhawk, Iriun Webcam, Dyad, Qwen, Ollama, HWiNFO, RustDesk, Windows Update Viewer, Macrorit Free e Rapoo.<br><b>Restam 5 dos 19 escolhidos:</b> Send to Kindle (download recusado pela Amazon), Docker (WSL ausente e virtualização reportada como desativada), ViceVersa, FolderSizes e XYplorer (adiados por você). Nenhum reinício, compra, download de modelos de IA, alteração de partição ou atualização de firmware foi executado pelo agente.<br><button class="btn" id="showInstallations" style="margin-top:10px">Ver os 19 aplicativos escolhidos</button><p style="margin-bottom:0">“Conferido” significa instalador concluído e executável localizado. Login, licença, recuperação de configurações antigas e testes completos continuam separados. Preferências foram incorporadas do arquivo que você enviou; alterações posteriores continuam locais ao navegador até você exportar novamente.</p></div>
+<div class="notice" style="background:#edf7f0;border-color:#b5d5c0"><b>Instalações de 18/12 · 15 concluídas e conferidas</b><br>Notepad++, EverythingToolbar, UniGetUI, PowerToys, Windhawk, Iriun Webcam, Dyad, Qwen, Ollama, HWiNFO, RustDesk, Windows Update Viewer, Macrorit Free, Rapoo e Send to Kindle.<br><b>Restam 4 dos 19 escolhidos:</b> Docker (preparação do WSL em andamento), ViceVersa, FolderSizes e XYplorer (adiados por você). O Send to Kindle foi instalado pelo link temporário oficial da Amazon, resolvendo o erro do link antigo. Nenhum reinício, compra, download de modelos de IA, alteração de partição ou atualização de firmware foi executado pelo agente.<br><button class="btn" id="showInstallations" style="margin-top:10px">Ver os 19 aplicativos escolhidos</button><p style="margin-bottom:0">“Conferido” significa instalador concluído e executável localizado. Login, licença, recuperação de configurações antigas e testes completos continuam separados. Preferências foram incorporadas do arquivo que você enviou; alterações posteriores continuam locais ao navegador até você exportar novamente.</p></div>
 <div class="notice" style="background:#edf7f0;border-color:#b5d5c0"><b>Atualização de 18/12 · Outlook</b><br>As quatro contas adicionais foram configuradas conforme confirmação do usuário: três POP e uma iCloud/IMAP. A conta principal já estava ativa. As configurações aparecem como resolvidas no controle abaixo; testes de envio/recebimento e conferência do histórico dos PSTs permanecem pendentes. Nenhum endereço de e-mail, senha ou configuração de servidor foi incluído neste painel público.<br><button class="btn" id="showOutlook" style="margin-top:10px">Ver atualização do Outlook</button></div>
 <p><b>Você não está começando do zero.</b> O sistema atual já tem Office, navegadores, ferramentas de IA, segurança, nuvem, impressão e os executáveis dos sistemas empresariais. Abaixo, separamos evidência atual, registros históricos e suas próprias confirmações.</p>
 <div class="toolbar">
@@ -186,7 +186,7 @@ const labels={missing:'Não localizado',present:'Já presente',uncertain:'Verifi
 const installationRevision='instalacoes-2026-12-18-r1';
 const selectedInstallations=['rustdesk','viceversa','foldersizes','hwinfo','macrorit','sendkindle','docker','dyad','ollama','qwen','wuview','rapoo','iriun','everythingtoolbar','unigetui','powertoys','windhawk','notepadpp','xyplorer'];
 const verifiedInstallations={
-notepadpp:'8.9.9.1',everythingtoolbar:'3.6.0',unigetui:'2027.1.0',powertoys:'0.102.3290',windhawk:'1.7.3',iriun:'2.9.9',dyad:'1.26.0',qwen:'1.0.3',ollama:'0.40.23',hwinfo:'8.60',rustdesk:'1.5.5',wuview:'0.9.0 (runtime incluído)',macrorit:'Free 9.7.0',rapoo:'1.0.3'
+notepadpp:'8.9.9.1',everythingtoolbar:'3.6.0',unigetui:'2027.1.0',powertoys:'0.102.3290',windhawk:'1.7.3',iriun:'2.9.9',dyad:'1.26.0',qwen:'1.0.3',ollama:'0.40.23',hwinfo:'8.60',rustdesk:'1.5.5',wuview:'0.9.0 (runtime incluído)',macrorit:'Free 9.7.0',rapoo:'1.0.3',sendkindle:'1.1.1.260'
 };
 const receivedDecisions={rustdesk:'install',duplicati:'skip',shadowmaker:'skip',viceversa:'install',scpbrad:'have',rapport:'have',jump:'skip',jumpconnect:'skip',airexplorer:'skip',airlive:'skip',rapr:'skip',foldersizes:'install',gpuz:'skip',hwinfo:'install',imdisk:'skip',macrorit:'install',partitionwizard:'skip',sendkindle:'install',updf:'skip',comet:'skip',docker:'install',dyad:'install',ollama:'install',qwen:'install',passware:'skip',wuview:'install',rapoo:'install',iriun:'install',everythingtoolbar:'install',unigetui:'install',powertoys:'install',windhawk:'install',notepadpp:'install',xyplorer:'install'};
 for(const item of items){
@@ -199,14 +199,12 @@ for(const item of items){
   if(item.id==='wuview')item.evidence+='Versão oficial 0.9.0 autocontida, sem instalar o .NET 6 antigo.';
   if(item.id==='macrorit')item.evidence+='Edição Free para uso pessoal, conforme informado pelo usuário. Nenhuma operação de partição foi executada.';
   if(item.id==='rapoo')item.evidence+='Instalador antigo com assinatura válida e periférico Rapoo identificado. Nenhum utilitário de firmware foi executado pelo agente.';
+  if(item.id==='sendkindle')item.evidence+='Resolvido: a página oficial Amazon fornece um endereço temporário. Download obtido por esse fluxo, assinatura Amazon e SHA256 conferidos. Instalador retornou zero, registro e executável encontrados. Login na conta Amazon não foi feito pelo agente.';
  }else if(['viceversa','foldersizes','xyplorer'].includes(item.id)){
   item.note='Adiado pelo usuário em 18/12/2026: avaliar licença/versão antes de instalar. Nenhuma compra ou avaliação foi iniciada. '+item.note;
- }else if(item.id==='sendkindle'){
-  item.note='Tentativa em 18/12 falhou: download oficial da Amazon recusado com HTTP 403. Continua pendente; não foi instalado de fonte alternativa.';
-  item.evidence='Pacote Amazon.SendToKindle 1.1.1.260. Instalador não chegou a executar. Kindle de leitura já presente é um aplicativo diferente.';
  }else if(item.id==='docker'){
-  item.note='Pendente de preparar o ambiente: wsl --status informou WSL ausente e a consulta de hardware reportou virtualização desativada. Nenhum recurso foi habilitado e Docker não foi instalado.';
-  item.evidence='Verificações de 18/12. Necessário avaliar virtualização/BIOS e WSL antes de prosseguir. Sem reinício executado pelo agente.';
+  item.note='Preparação do WSL em andamento. O Windows informa hipervisor ativo; a leitura anterior de VirtualizationFirmwareEnabled não prova BIOS desativada. Docker ainda não confirmado como instalado.';
+  item.evidence='Instaladores oficiais de WSL 3.0.5 e Docker 4.103.0 baixados, assinaturas e hashes conferidos. Consulta de recursos via módulo PowerShell falhou com Classe não registrada; nova avaliação usando DISM.exe nativo. Nenhum reinício executado pelo agente.';
  }else if(['scpbrad','rapport'].includes(item.id)){
   item.status='present';item.priority=false;item.note='Marcado pelo usuário como já existente/resolvido no arquivo de decisões de 18/12. Não houve nova verificação independente deste componente.';
   item.evidence='Fonte: escolha “Já tenho / resolvido” no arquivo JSON enviado pelo usuário. Não foi reinstalado.';
@@ -222,12 +220,12 @@ function applyConfirmedUpdates(){
  for(const id of outlookCompleted){if(!state[id])state[id]={decision:'have',note:'Configuração confirmada pelo usuário · atualização de 18/12/2026. Testes e histórico são controlados separadamente.'};}
  for(const [id,decision]of Object.entries(receivedDecisions)){if(!state[id])state[id]={decision,note:''};}
  for(const id of selectedInstallations){
-  const v=state[id];if(v.updateRevision===installationRevision)continue;
+  const v=state[id];const revision=id==='sendkindle'?'sendtokindle-2026-12-18-r1':installationRevision;if(v.updateRevision===revision)continue;
   if(['install','pending'].includes(v.decision)){
    if(verifiedInstallations[id])v.decision='have';
    else if(['viceversa','foldersizes','xyplorer'].includes(id))v.decision='investigate';
   }
-  v.updateRevision=installationRevision;
+  v.updateRevision=revision;
  }
 }
 applyConfirmedUpdates();
