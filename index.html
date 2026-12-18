@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<header><div class="topline"><small>F: ANTIGO → C: ATUAL · 17 DE DEZEMBRO DE 2026</small><span class="readonly">Auditoria · nenhuma instalação</span></div><h1>Você decide o que volta.</h1><p>Um painel para revisar seus aplicativos, separar o essencial do dispensável e acompanhar suas decisões após a troca do NVMe.</p></header>
+<header><div class="topline"><small>F: ANTIGO → C: ATUAL · AUDITORIA 17/12 · ATUALIZADO 18/12/2026</small><span class="readonly">Controle de migração</span></div><h1>Você decide o que volta.</h1><p>Um painel para revisar seus aplicativos, separar o essencial do dispensável e acompanhar suas decisões após a troca do NVMe.</p></header>
 <main>
 <div class="stats">
 <div class="stat"><strong id="countPending">—</strong><span>Candidatos não localizados</span></div>
@@ -23,6 +23,7 @@
 <div class="notice"><b>“Não localizado” não significa “precisa instalar”.</b> Há evidências no disco antigo, mas a instalação atual não foi encontrada nos locais consultados. Aplicativos presentes também não foram abertos ou testados. Suas escolhas aqui <b>não executam nenhuma ação no Windows</b>.</div>
 <section class="method" style="margin:18px 0">
 <h2>O que já foi feito</h2>
+<div class="notice" style="background:#edf7f0;border-color:#b5d5c0"><b>Atualização de 18/12 · Outlook</b><br>As quatro contas adicionais foram configuradas conforme confirmação do usuário: três POP e uma iCloud/IMAP. A conta principal já estava ativa. As configurações aparecem como resolvidas no controle abaixo; testes de envio/recebimento e conferência do histórico dos PSTs permanecem pendentes. Nenhum endereço de e-mail, senha ou configuração de servidor foi incluído neste painel público.<br><button class="btn" id="showOutlook" style="margin-top:10px">Ver atualização do Outlook</button></div>
 <p><b>Você não está começando do zero.</b> O sistema atual já tem Office, navegadores, ferramentas de IA, segurança, nuvem, impressão e os executáveis dos sistemas empresariais. Abaixo, separamos evidência atual, registros históricos e suas próprias confirmações.</p>
 <div class="toolbar">
 <button class="btn primary" id="showPresent">Ver o que já está presente</button>
@@ -50,7 +51,7 @@
 </ul>
 <details><summary>Fontes históricas consultadas</summary><p>Instalacao_Apps_20261215_193707.csv contém apenas itens “PLANEJADO”, mesmo com código zero — não é prova de instalação.<br>Lote2_Retomada_20261215_202051.csv registra resultados e tentativas.<br>Instalacao_Senhas_20261216_061613.txt registra iCloud e tentativa do gerenciador de senhas.<br>Perfis_Para_Migracao.csv é uma fotografia antiga de existência de pastas, não comprovação da migração.</p></details>
 </div></div>
-<p><b>Para acompanhar daqui para frente:</b> escolha “Já tenho / resolvido” quando você confirmar a conclusão. “Quero reinstalar” é apenas uma intenção, não trabalho executado. Anote o que foi feito no cartão e salve suas decisões em arquivo.</p>
+<p><b>Para acompanhar daqui para frente:</b> escolha “Já tenho / resolvido” quando você confirmar a conclusão. “Quero reinstalar” é apenas uma intenção, não trabalho executado. Os novos itens do Outlook já vêm resolvidos conforme sua confirmação, sem sobrescrever escolhas existentes neste navegador. Anote o que foi feito no cartão e salve suas decisões em arquivo.</p>
 </section>
 <div class="toolbar">
 <button class="btn primary" id="exportJson">Salvar decisões em arquivo</button>
@@ -160,6 +161,12 @@ const present=[
 ['epson','Epson L6270 · impressora e scanner','Periféricos e telas','Scan 2, ScanSmart e outros componentes presentes; serviços de scanner e impressão em execução. Não houve teste.']
 ];
 for(const[id,name,cat,note]of present)add(id,name,cat,'present',note,'Evidência nos registros de instalação, pacotes ou executáveis atuais consultados.');
+const outlookCompleted=['outlook-primary','outlook-pop-1','outlook-pop-2','outlook-pop-3','outlook-icloud'];
+add('outlook-primary','Outlook · conta principal ativa','Outlook e e-mail','present','Já estava 100% ativa antes da inclusão das demais, conforme informado pelo usuário.','Fonte: confirmação do usuário nesta conversa. Não houve teste independente.');
+for(const [id,name] of [['outlook-pop-1','Outlook · conta POP adicional 1'],['outlook-pop-2','Outlook · conta POP adicional 2'],['outlook-pop-3','Outlook · conta POP adicional 3']])add(id,name,'Outlook e e-mail','present','Configuração concluída conforme confirmação do usuário na atualização de 18/12. Testes completos de envio e recebimento ainda não confirmados.','Configuração informada como concluída pelo usuário. Identidade da conta e dados de conexão omitidos do painel público.');
+add('outlook-icloud','Outlook · conta iCloud / IMAP','Outlook e e-mail','present','Configuração concluída conforme confirmação do usuário na atualização de 18/12. Esta conta utiliza IMAP, não POP.','Fonte: confirmação do usuário. Não foram publicados endereço, senha ou configurações de servidor. Sincronização integral ainda não validada.');
+add('outlook-tests','Outlook · validar envio e recebimento','Outlook e e-mail','uncertain','Pendente: testar envio e resposta em cada conta adicional. Nas contas POP, conferir a retenção de cópias no servidor e a ausência de remoção automática.','A confirmação de configuração não equivale a teste independente ou comprovação de envio e recebimento em todas as contas.');
+add('outlook-pst','Outlook · conferir histórico e PSTs','Outlook e e-mail','uncertain','Pendente: conferir o histórico dos arquivos PST, pastas antigas, destinos de entrega e eventual duplicação. Não há confirmação de migração integral das mensagens.','Arquivos PST foram localizados no disco de dados. Localizar arquivos não confirma que todos estejam anexados, íntegros ou com o histórico completo.');
 add('business','Sistemas empresariais FAST / TOTVS','Trabalho e dados','uncertain','Executáveis presentes: ProControl, ProEstoque, Financeiro, Gratia, QuadroFuncs, Depósito, BI Engenharia e smartclients TOTVS. Falta validar funcionamento.','C:\\CRM FAST\nC:\\ProEstoque\nC:\\SifData\nC:\\BI\\App\\BI_FAST.exe\nC:\\TOTVS12\\ENG_Smartclient64\\smartclient.exe\nC:\\TOTVS12\\MON_Smartclient64\\smartclient.exe\nC:\\TOTVS12\\HOM_Smartclient64\\smartclient.exe\nNão foram testados conexão, banco, licença ou configurações.',true);
 add('bimontagens','BI FAST Montagens · atalho antigo','Trabalho e dados','uncertain','O arquivo apontado pelo atalho não foi encontrado em C: nem no caminho correspondente de F:. Pode ter outro nome.','Atalho: C:\\BI\\App\\BI_FAST_20240814.exe\nNão se conclui que todo o sistema esteja ausente.',true);
 add('java','Java','Dependências','uncertain','Java antigo encontrado; não localizado nos caminhos usuais atuais ou no PATH. Confirme se algum aplicativo precisa dele.','F:\\Program Files\\Java\\jre1.8.0_513\nNão instalar automaticamente versões antigas.');
@@ -181,6 +188,8 @@ const $=id=>document.getElementById(id);
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',4500);}
 function cleanState(data){const result={};for(const item of items){const v=data[item.id];if(v&&typeof v==='object'){result[item.id]={decision:Object.hasOwn(choices,v.decision)?v.decision:'pending',note:typeof v.note==='string'?v.note.slice(0,20000):''};}}return result;}
 try{const saved=localStorage.getItem(key);if(saved)state=cleanState(JSON.parse(saved));}catch{storageOk=false;}
+function applyConfirmedUpdates(){for(const id of outlookCompleted){if(!state[id])state[id]={decision:'have',note:'Configuração confirmada pelo usuário · atualização de 18/12/2026. Testes e histórico são controlados separadamente.'};}}
+applyConfirmedUpdates();
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOk=true;}catch{storageOk=false;}$('saveState').textContent=storageOk?'Escolhas lembradas neste navegador. Exporte para garantir uma cópia.':'Este navegador não guardou as escolhas. Use “Salvar decisões em arquivo” antes de fechar.';}
 function updateStats(){const done=items.filter(x=>(state[x.id]?.decision||'pending')!=='pending').length;$('countPending').textContent=items.filter(x=>x.status==='missing').length;$('countPriority').textContent=items.filter(x=>x.priority).length;$('countInstall').textContent=items.filter(x=>state[x.id]?.decision==='install').length;$('countDone').textContent=done+' / '+items.length;$('progressBar').style.width=(100*done/items.length)+'%';}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -192,10 +201,11 @@ function quickView(status,decision){$('status').value=status;$('decisionFilter')
 $('showPresent').onclick=()=>quickView('present','all');
 $('showResolved').onclick=()=>quickView('all','have');
 $('showRemaining').onclick=()=>quickView('missing','all');
+$('showOutlook').onclick=()=>{ $('status').value='all';$('decisionFilter').value='all';$('category').value='Outlook e e-mail';$('search').value='';render();$('status').scrollIntoView({behavior:'smooth',block:'center'});};
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 $('exportJson').onclick=()=>{download('Decisoes_Auditoria_NVMe_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({schema:1,auditDate:'2026-12-17',exportedAt:new Date().toISOString(),decisions:state},null,2),'application/json;charset=utf-8');toast('Arquivo de decisões enviado aos downloads do navegador. Guarde-o para continuar depois.');};
 $('importButton').onclick=()=>$('importFile').click();
-$('importFile').onchange=async event=>{const f=event.target.files[0];if(!f)return;try{if(f.size>3000000)throw Error('Arquivo muito grande.');const data=JSON.parse(await f.text());if(data.schema!==1||data.auditDate!=='2026-12-17'||!data.decisions||typeof data.decisions!=='object'||Array.isArray(data.decisions))throw Error('Formato de decisões inválido.');if(Object.keys(state).length&&!confirm('Carregar este arquivo substituirá as decisões atuais do painel. Exporte as decisões atuais antes, se quiser preservá-las. Continuar?'))return;state=cleanState(data.decisions);save();render();toast('Decisões carregadas. Nenhum aplicativo foi alterado.');}catch(err){toast('Não foi possível carregar: '+err.message);}finally{event.target.value='';}};
+$('importFile').onchange=async event=>{const f=event.target.files[0];if(!f)return;try{if(f.size>3000000)throw Error('Arquivo muito grande.');const data=JSON.parse(await f.text());if(data.schema!==1||data.auditDate!=='2026-12-17'||!data.decisions||typeof data.decisions!=='object'||Array.isArray(data.decisions))throw Error('Formato de decisões inválido.');if(Object.keys(state).length&&!confirm('Carregar este arquivo substituirá as decisões atuais do painel. Exporte as decisões atuais antes, se quiser preservá-las. Continuar?'))return;state=cleanState(data.decisions);applyConfirmedUpdates();save();render();toast('Decisões carregadas. Nenhum aplicativo foi alterado.');}catch(err){toast('Não foi possível carregar: '+err.message);}finally{event.target.value='';}};
 $('exportCsv').onclick=()=>{const quote=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replaceAll('"','""')+'"';const rows=[['Aplicativo','Categoria','Situação da auditoria','Maior atenção','Minha decisão','Minha anotação','Observação da auditoria','Evidência'],...items.map(x=>[x.name,x.category,labels[x.status],x.priority?'Sim':'Não',choices[state[x.id]?.decision||'pending'],state[x.id]?.note||'',x.note,x.evidence])];download('Controle_Auditoria_NVMe.csv','\uFEFF'+rows.map(r=>r.map(quote).join(';')).join('\r\n'),'text/csv;charset=utf-8');toast('CSV de todos os itens enviado aos downloads.');};
 $('print').onclick=()=>window.print();
 save();render();
